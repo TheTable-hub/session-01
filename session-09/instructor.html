@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilitator Guide — Session 09 | The Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a1a2e;--navy-mid:#16213e;--gold:#ffb432;--gold-dark:#c9922a;
+  --gold-light:#ffd166;--latte:#fdf8f3;--latte-dark:#f0e8dc;
+  --text:#2c2c2c;--text-light:#6b5b45;--white:#ffffff;--border:#e0d4c4;
+  --cosmic-deep:#0a0e1a;--cosmic-mid:#1a1f3a;--cosmic-light:#2a3155;
+  --dawn-amber:#e8a844;--dawn-gold:#ffd166;--dawn-rose:#f4a56d;
+  --star-white:#f8f0db;--ember:#f39c12;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--latte);color:var(--text);line-height:1.7;}
+nav{background:rgba(253,248,243,0.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100;}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);letter-spacing:2px;}
+.nav-back{font-size:13px;font-weight:600;color:var(--text-light);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.2s;}
+.nav-back:hover{color:var(--navy);}
+
+.cover{background:linear-gradient(170deg,var(--cosmic-deep) 0%,var(--cosmic-mid) 45%,#4a3b1f 75%,var(--dawn-amber) 100%);min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 40px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:30%;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(255,209,102,0.35),transparent 60%);border-radius:50%;pointer-events:none;}
+.cover::after{content:'';position:absolute;top:15%;left:10%;width:3px;height:3px;background:white;border-radius:50%;box-shadow:120px 40px 0 rgba(255,255,255,0.7),240px 80px 0 rgba(255,255,255,0.5),360px 20px 0 rgba(255,255,255,0.8),480px 90px 0 rgba(255,255,255,0.6),600px 60px 0 rgba(255,255,255,0.5),720px 130px 0 rgba(255,255,255,0.7),80px 180px 0 rgba(255,255,255,0.6),320px 230px 0 rgba(255,255,255,0.5),540px 200px 0 rgba(255,255,255,0.7),780px 50px 0 rgba(255,255,255,0.6);pointer-events:none;}
+.cover-badge{background:rgba(255,209,102,0.2);border:1px solid rgba(255,209,102,0.5);color:var(--dawn-gold);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:8px 20px;border-radius:30px;margin-bottom:40px;position:relative;z-index:2;}
+.cover h1{font-family:'Playfair Display',serif;font-size:56px;color:#fff;line-height:1.15;margin-bottom:20px;font-style:italic;position:relative;z-index:2;text-shadow:0 2px 20px rgba(255,209,102,0.3);}
+.cover h1 span{color:var(--dawn-gold);font-style:normal;}
+.cover-subtitle{font-family:'Lora',serif;font-size:17px;color:rgba(255,255,255,0.78);margin-bottom:10px;font-style:italic;position:relative;z-index:2;}
+.cover-scriptures{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:2px;margin-bottom:50px;position:relative;z-index:2;}
+.cover-divider{width:80px;height:3px;background:linear-gradient(90deg,transparent,var(--dawn-gold),transparent);margin:0 auto 40px;position:relative;z-index:2;}
+.cover-meta{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;}
+.cover-meta-item{text-align:center;}
+.cover-meta-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;}
+.cover-meta-value{font-size:14px;color:rgba(255,255,255,0.9);font-weight:600;}
+
+.content{max-width:850px;margin:0 auto;padding:60px 40px;}
+
+.overview-box{background:linear-gradient(135deg,var(--cosmic-deep),var(--cosmic-mid));border-radius:16px;padding:40px;margin-bottom:60px;color:white;}
+.overview-box h2{font-family:'Playfair Display',serif;font-size:24px;color:var(--dawn-gold);margin-bottom:24px;letter-spacing:1px;}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:30px;}
+.overview-item{background:rgba(255,255,255,0.06);border:1px solid rgba(255,209,102,0.15);border-radius:10px;padding:16px;text-align:center;}
+.overview-item .icon{font-size:22px;margin-bottom:8px;}
+.overview-item .label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.55);}
+.overview-item .value{font-size:14px;font-weight:600;color:white;margin-top:4px;}
+.session-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
+.session-list li{background:rgba(255,209,102,0.1);border-left:3px solid var(--dawn-gold);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;color:rgba(255,255,255,0.88);}
+.session-list li span{color:var(--dawn-gold);font-weight:700;margin-right:6px;}
+
+.disciplines-box{background:#fff9eb;border:2px solid var(--dawn-amber);border-radius:16px;padding:32px;margin-bottom:50px;}
+.disciplines-box h3{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#b8860b;font-weight:700;margin-bottom:16px;}
+.disciplines-box h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin-bottom:18px;font-style:italic;}
+.disciplines-box ol{margin:0;padding-left:24px;}
+.disciplines-box li{font-family:'Lora',serif;font-size:14px;color:#6b5020;line-height:1.75;margin-bottom:10px;padding-left:4px;}
+.disciplines-box li strong{color:var(--navy);font-weight:700;}
+
+.section-header{display:flex;align-items:center;gap:16px;margin-bottom:30px;margin-top:60px;}
+.section-number{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;flex-shrink:0;color:white;}
+.s1 .section-number{background:linear-gradient(135deg,#1a1f3a,#0a0e1a);}
+.s2 .section-number{background:linear-gradient(135deg,#2a3155,#1a1f3a);}
+.s3 .section-number{background:linear-gradient(135deg,#4a2e4a,#2a1a2e);}
+.s4 .section-number{background:linear-gradient(135deg,#7a5aa8,#4a2d7a);}
+.s5 .section-number{background:linear-gradient(135deg,#e8a844,#b8830b);}
+.s6 .section-number{background:linear-gradient(135deg,#ffd166,#e8a844);}
+.s7 .section-number{background:linear-gradient(135deg,#2c3e50,#1a252f);}
+.section-title-block h2{font-family:'Playfair Display',serif;font-size:28px;line-height:1.2;}
+.s1 .section-title-block h2{color:#1a1f3a;}
+.s2 .section-title-block h2{color:#2a3155;}
+.s3 .section-title-block h2{color:#4a2e4a;}
+.s4 .section-title-block h2{color:#4a2d7a;}
+.s5 .section-title-block h2{color:#b8830b;}
+.s6 .section-title-block h2{color:#9a7a2a;}
+.s7 .section-title-block h2{color:#2c3e50;}
+.section-title-block .section-tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;opacity:0.6;}
+.section-divider-line{height:3px;border-radius:2px;margin-bottom:30px;}
+.s1 .section-divider-line{background:linear-gradient(90deg,#1a1f3a,transparent);}
+.s2 .section-divider-line{background:linear-gradient(90deg,#2a3155,transparent);}
+.s3 .section-divider-line{background:linear-gradient(90deg,#4a2e4a,transparent);}
+.s4 .section-divider-line{background:linear-gradient(90deg,#4a2d7a,transparent);}
+.s5 .section-divider-line{background:linear-gradient(90deg,#e8a844,transparent);}
+.s6 .section-divider-line{background:linear-gradient(90deg,#ffd166,transparent);}
+.s7 .section-divider-line{background:linear-gradient(90deg,#2c3e50,transparent);}
+
+p{font-family:'Lora',serif;font-size:16px;line-height:1.9;margin-bottom:16px;color:#333;}
+
+.leader-box{background:#fff8e6;border:1px solid #ffd97d;border-left:5px solid var(--dawn-amber);border-radius:8px;padding:18px 22px;margin:24px 0;font-family:'Inter',sans-serif;font-size:14px;color:#7a5c00;}
+.leader-box strong{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b8860b;margin-bottom:6px;}
+
+.scripture{background:linear-gradient(135deg,#eaf4fb,#d6eaf8);border-left:5px solid #2980b9;border-radius:0 12px 12px 0;padding:22px 28px;margin:28px 0;position:relative;}
+.scripture::before{content:'\201C';position:absolute;top:-10px;left:14px;font-size:80px;color:#2980b9;opacity:0.2;font-family:'Playfair Display',serif;line-height:1;}
+.scripture p{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:#1a5276;margin:0 0 8px 0;line-height:1.7;}
+.scripture .ref{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;color:#2980b9;text-transform:uppercase;}
+
+.question-box{border-radius:12px;padding:20px 24px;margin:24px 0;display:flex;gap:16px;align-items:flex-start;background:#fef6e0;border:1px solid #fde68a;}
+.question-icon{font-size:26px;flex-shrink:0;margin-top:2px;}
+.question-content strong{display:block;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:6px;color:#b8860b;}
+.question-content p{font-family:'Inter',sans-serif;font-size:15px;font-weight:600;margin:0;color:#2c2c2c;font-style:italic;}
+
+.highlight-box{background:linear-gradient(135deg,var(--cosmic-deep),var(--cosmic-mid));color:white;border-radius:16px;padding:32px 36px;margin:30px 0;text-align:center;position:relative;overflow:hidden;}
+.highlight-box::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(255,209,102,0.2),transparent 70%);border-radius:50%;}
+.highlight-box p{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:white;margin:0;line-height:1.7;position:relative;z-index:1;}
+.highlight-box .highlight-label{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dawn-gold);font-style:normal;margin-bottom:14px;display:block;font-weight:700;position:relative;z-index:1;}
+
+.diamond-highlight{background:var(--white);border:2px solid var(--dawn-amber);border-radius:16px;padding:30px 36px;margin:30px 0;text-align:center;position:relative;}
+.diamond-highlight::before{content:'◆';position:absolute;top:-16px;left:50%;transform:translateX(-50%);color:var(--dawn-amber);font-size:30px;background:var(--latte);padding:0 10px;}
+.diamond-highlight .d-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dawn-amber);font-weight:700;margin-bottom:12px;}
+.diamond-highlight p{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);line-height:1.5;font-style:italic;margin:0;}
+
+.fathers-note{background:#fff8e6;border:2px dashed var(--dawn-amber);border-radius:16px;padding:30px;margin:40px 0;}
+.fathers-note h3{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#b8860b;font-weight:700;margin-bottom:14px;}
+.fathers-note p{font-family:'Lora',serif;font-size:15px;color:#7a5c00;line-height:1.8;}
+
+.reflection-box{background:linear-gradient(160deg,var(--cosmic-mid),var(--cosmic-deep));border-radius:20px;padding:50px 44px;margin:40px 0;position:relative;overflow:hidden;}
+.reflection-box::before{content:'';position:absolute;top:-60px;right:-60px;width:250px;height:250px;background:radial-gradient(circle,rgba(255,209,102,0.2),transparent 70%);border-radius:50%;}
+.reflection-box p{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:rgba(255,255,255,0.9);line-height:2;margin-bottom:18px;position:relative;z-index:1;}
+.final-question{background:rgba(255,209,102,0.15);border:1px solid rgba(255,209,102,0.4);border-radius:12px;padding:24px 28px;margin-top:30px;text-align:center;position:relative;z-index:1;}
+.final-question p{font-family:'Playfair Display',serif;font-size:21px;font-style:italic;color:var(--dawn-gold);margin:0;}
+
+footer{background:#0a0e1a;padding:36px 40px;text-align:center;}
+footer p{font-family:'Lora',serif;font-size:13px;color:rgba(255,255,255,0.4);font-style:italic;}
+footer a{color:#c9922a;text-decoration:none;}
+
+@media(max-width:700px){
+  nav{padding:0 20px;}
+  .cover{padding:60px 20px 50px;}.cover h1{font-size:36px;}
+  .content{padding:40px 20px;}
+  .overview-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">
+    <svg width="36" height="36" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="17" fill="#1a1a2e"/>
+      <path d="M 10 12 A 8 1.5 0 0 0 26 12" fill="none" stroke="#ffd166" stroke-width="0.9" stroke-linecap="round"/>
+      <rect x="10" y="12" width="16" height="3.5" rx="1" fill="#ffb432"/>
+      <rect x="15.5" y="15.5" width="5" height="11" rx="1" fill="#ffb432"/>
+      <rect x="13" y="26.5" width="10" height="2" rx="1" fill="#ffb432" opacity="0.75"/>
+    </svg>
+    <span class="nav-logo-text">THE TABLE</span>
+  </a>
+  <a href="../index.html" class="nav-back">
+    <svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8L10 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to Home
+  </a>
+</nav>
+
+<div class="cover">
+  <div class="cover-badge">Session 09 · Facilitator Guide · January 2027</div>
+  <h1>"The First<br><span>Good"</span></h1>
+  <p class="cover-subtitle">A Deep Walk Through Genesis 1:1–4</p>
+  <p class="cover-scriptures">Genesis 1 · John 1 · John 8 · Matthew 3 · Matthew 27 · Mark 10 · Revelation 21</p>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><div class="cover-meta-label">Date</div><div class="cover-meta-value">Sunday, 3 January 2027</div></div>
+    <div class="cover-meta-item"><div class="cover-meta-label">Time</div><div class="cover-meta-value">4:00 – 6:00pm</div></div>
+    <div class="cover-meta-item"><div class="cover-meta-label">Duration</div><div class="cover-meta-value">90 – 100 Minutes</div></div>
+    <div class="cover-meta-item"><div class="cover-meta-label">Audience</div><div class="cover-meta-value">Ages 13 and Above</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="overview-box">
+    <h2>📋 Session Overview</h2>
+    <div class="overview-grid">
+      <div class="overview-item"><div class="icon">⏳</div><div class="label">Central Image</div><div class="value">The First Light</div></div>
+      <div class="overview-item"><div class="icon">📖</div><div class="label">Primary Text</div><div class="value">Genesis 1:1–4</div></div>
+      <div class="overview-item"><div class="icon">💎</div><div class="label">Diamonds</div><div class="value">Three Truths</div></div>
+      <div class="overview-item"><div class="icon">🪑</div><div class="label">Framing</div><div class="value">Family Table</div></div>
+    </div>
+    <ul class="session-list">
+      <li><span>1.</span> The First Thing God Created Was Time</li>
+      <li><span>2.</span> The Pause After Verse 1</li>
+      <li><span>3.</span> Dark, Formless, Empty</li>
+      <li><span>4.</span> The Trinity Hovering</li>
+      <li><span>5.</span> Let There Be Light</li>
+      <li><span>6.</span> The First Good</li>
+      <li><span>7.</span> Closing Reflection</li>
+    </ul>
+  </div>
+
+  <div class="disciplines-box">
+    <h3>⚠ Theological Disciplines to Protect</h3>
+    <h2>Five guardrails for this evening — and the whole three-month arc.</h2>
+    <ol>
+      <li><strong>God's aseity.</strong> The Father did not create out of need. The Trinity was already complete. Creation was overflow of love, not response to deficiency. If anything is ever described as incomplete or unfinished, it is the created thing — never God.</li>
+      <li><strong>Darkness is separated, not destroyed.</strong> In Genesis 1:4 God separates light from darkness. Never say God destroys, removes, or gets rid of darkness. Always say he separates, confines, or that Light overcomes.</li>
+      <li><strong>Hedge speculation clearly.</strong> Use <em>could be, it is as if, who knows</em> whenever speaking about things scripture does not state.</li>
+      <li><strong>Protect the humour without sacrificing theology.</strong> Keep the laugh lines. Adjust the words around them if the theology requires it.</li>
+      <li><strong>Hovering OVER vs indwelling WITHIN.</strong> In Genesis 1:2 the Spirit hovers over the waters (external). After Pentecost the Helper indwells every believer (internal). Hold both realities when speaking to the room — believers carry him within; seekers are drawn from without. Never collapse the two.</li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="s1">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div class="section-title-block"><div class="section-tag">To Open</div><h2>The First Thing God Created Was Time</h2></div>
+    </div>
+    <div class="section-divider-line"></div>
+    <div class="leader-box"><strong>🎤 Leader Instruction</strong>Open the session by pouring tea, letting the room settle, then welcome them into 2027. Carry back the Christmas sentence.</div>
+
+    <p>Welcome, Family. And welcome into 2027. This is our first gathering of the new year. The first Sunday of January. The first time the Family Table opens its doors in a new calendar. And it is good to see every one of you back around it.</p>
+
+    <p>Last month we closed our December gathering by sitting together with your honest questions. The one before that, in November, we walked through the whole story of the Bible in four acts. And we gave every person a sentence to carry.</p>
+
+    <div class="highlight-box">
+      <span class="highlight-label">The Sentence We Carry Forward</span>
+      <p>"I am a Christian because God is building a Family, and he has invited me to come home."</p>
+    </div>
+
+    <p>This evening we begin something that will take us three full months. We are going to zoom in on Act One of that story. Creation. Genesis 1. January tonight. February next month. March the month after. Three sessions. One chapter. One act.</p>
+
+    <div class="leader-box"><strong>📖 Leader Instruction</strong>Now open with the question. Do not answer it. Let it sit.</div>
+
+    <div class="question-box">
+      <div class="question-icon">🤔</div>
+      <div class="question-content"><strong>Opening Question</strong><p>"What was the very first thing God ever created?"</p></div>
+    </div>
+
+    <p>Give them real time. Let a few answers come. They will say <em>the heavens and the earth</em>, maybe <em>light</em>, maybe <em>water</em>. All thoughtful. Then show them what is hiding in the first three words.</p>
+
+    <div class="scripture">
+      <p>"In the beginning, God created the heavens and the earth."</p>
+      <span class="ref">Genesis 1:1</span>
+    </div>
+
+    <p>Stop at the first three words. <em>In the beginning.</em> Here is the question that should stop us. <strong>If there is a beginning, what came before it?</strong></p>
+
+    <p>Before the beginning, there was no beginning. There was no yesterday. There was no tomorrow. There was no clock. Before the beginning, there was no time at all. So when God created <em>the beginning</em>, he was creating the framework in which everything else would happen. He was creating the clock itself.</p>
+
+    <div class="diamond-highlight">
+      <div class="d-label">The First Truth</div>
+      <p>The first thing God ever created was time.</p>
+    </div>
+
+    <p>Before Genesis 1:1, time did not exist. But God did. The Father, Son, and Holy Spirit existed in perfect love with one another for what we would call eternity, except there was no <em>for</em> because there was no time yet. Only God. Fully whole. Fully complete. Needing nothing.</p>
+
+    <p>Then at a moment he chose, God spoke time into existence. And the clock began to tick.</p>
+
+    <div class="highlight-box">
+      <span class="highlight-label">What This Means About God</span>
+      <p>God is not inside the clock. God built the clock.</p>
+    </div>
+
+    <p>When you pray about tomorrow, you are praying to a God who is already there. When you grieve yesterday, you are grieving in the presence of a God who is also still in yesterday. Time is a room God built. We live inside it. He walks freely in every corner of it.</p>
+
+    <p>The reason God started time was not random. He had something he was building. He was building a Family Table. Every act of creation we will walk through over these three gatherings is God preparing the room. For any of that to happen, time first had to start.</p>
+
+    <div class="question-box">
+      <div class="question-icon">💭</div>
+      <div class="question-content"><strong>Discussion Question</strong><p>"How does it change the way you see God — knowing that he is not inside the clock, but that he built it? Knowing that your yesterday, your today, and your tomorrow are all one view to him right now?"</p></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="s2">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div class="section-title-block"><div class="section-tag">The Pause</div><h2>The Father Who Took a Breath Before Shaping the Earth</h2></div>
+    </div>
+    <div class="section-divider-line"></div>
+    <div class="leader-box"><strong>📖 Leader Instruction</strong>Draw their attention to the full stop at the end of verse 1 and the pause that follows.</div>
+
+    <p>So we have arrived at the first three words of the Bible. <em>In the beginning.</em> The clock has started. Time now exists. And God has created something extraordinary.</p>
+
+    <p>Verse 1 ends with a full stop. A period. A pause. A moment of silence in the text. Then verse 2 begins — and verse 2 does not keep going with the story of new things being created. Verse 2 stops and describes the state of what has just been made.</p>
+
+    <div class="scripture">
+      <p>"Now the earth was formless and empty, darkness was over the surface of the deep, and the Spirit of God was hovering over the waters."</p>
+      <span class="ref">Genesis 1:2</span>
+    </div>
+
+    <p>Between verse 1 and verse 2, there is a pause. Between the moment God created the heavens and the earth, and the moment God said <em>let there be light</em>, there is a gap. Scripture does not tell us how long. It could be a second. It could be a day. It could be a billion years. Who knows.</p>
+
+    <p>But something happened in that pause. The clock was ticking. Time was moving. The earth was spinning in darkness, covered in water, formless and empty. And God had not yet spoken his next word. He had started the clock. And then he paused.</p>
+
+    <div class="highlight-box">
+      <span class="highlight-label">A Theological Discipline to Protect</span>
+      <p>The pause was not because God was tired. The pause was not because God had forgotten what came next. The pause was deliberate.</p>
+    </div>
+
+    <p>I think the Father was looking. Like a craftsman who has just built something — he steps back, takes it in, sees what is already good, sees what still needs shaping.</p>
+
+    <p><strong>The heavens were complete.</strong> The third heaven that we read about in 2 Corinthians 12 — the dwelling place of God — was already as it needed to be.</p>
+
+    <p><strong>The earth was different.</strong> Still formless. Still covered in water. Still dark. Still waiting for the shaping that would turn it into the garden where the Family would be seated.</p>
+
+    <p>Let me be careful here. The earth was unfinished. <strong>God himself was never unfinished.</strong> The Trinity was whole and lacking nothing. But the earth, the created thing, was still at an early stage of what the Father had planned for it. Like clay on a potter's wheel after the wheel has just started spinning.</p>
+
+    <div class="highlight-box">
+      <span class="highlight-label">The Heart of Section 2</span>
+      <p>The pause in Genesis 1 is a picture of a Father who is not in a hurry.</p>
+    </div>
+
+    <p>God could have spoken every day of creation in a single instant. He did not need six days. He did not need the pause. He is not working against a deadline. But he chose the clock. He chose the rhythm. He chose the pause. Because the Father who was building a Family Table was building it with care.</p>
+
+    <p>If you have ever felt God has gone quiet, or that he is taking too long, or that the clock is ticking and you cannot feel him moving — you are not alone in that feeling. Scripture itself holds a silence between verse 1 and verse 2. But the pause was not absence. The pause was preparation.</p>
+
+    <div class="question-box">
+      <div class="question-icon">💭</div>
+      <div class="question-content"><strong>Discussion Question</strong><p>"Can you think of a season in your own life when you felt God had gone quiet? Looking back now with more years behind you — can you see what the Father may have been preparing during that silence?"</p></div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="s3">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div class="section-title-block"><div class="section-tag">The Diamond Section</div><h2>Dark, Formless, Empty</h2></div>
+    </div>
+    <div class="section-divider-line"></div>
+    <div class="leader-box"><strong>📖 Leader Instruction</strong>This is where the first Diamond lands. Slow down. Do not rush the empty-is-the-absence-of-the-Son reveal.</div>
+
+    <p>Turn with me to Genesis 1 verse 2 again. Three words to pay attention to.</p>
+
+    <p><strong>Formless.</strong> The earth had no shape yet. No continents. No mountains. Like clay that had not yet been pressed into anything.</p>
+
+    <p><strong>Empty.</strong> I am going to come back to this word. Because it is the word that holds the whole secret.</p>
+
+    <p><strong>Darkness over the deep.</strong> The whole earth was covered in water. The Hebrew word for <em>deep</em> means a vast, immeasurable body of water. Just water, as far as the eye could see. And over all of it — total darkness. The kind where you cannot see your hand in front of your face.</p>
+
+    <div class="leader-box"><strong>🔭 The Modern Parallel</strong>Introduce rogue planets carefully. General category only — no specific named discoveries (data integrity protected).</div>
+
+    <p>In recent decades, astronomers have discovered a whole category of planets called <em>rogue planets</em> or <em>free-floating planets</em>. They drift through interstellar space on their own. They have no sun. No star. They receive no light from anywhere. They exist in total, permanent darkness.</p>
+
+    <p>Scientists believe there may be billions of them in our galaxy. Entire worlds. Full of mass. Full of matter. And yet shrouded in darkness forever.</p>
+
+    <p>Thousands of years before telescopes existed, Genesis 1:2 described exactly the kind of planet modern astronomers are now finding. A world in total darkness. Mass without light. Scripture told us this existed long before we had the tools to prove it.</p>
+
+    <div class="leader-box"><strong>💎 THE DIAMOND LANDS HERE</strong>Walk the "water is not nothing" question carefully. Then deliver the Diamond slowly.</div>
+
+    <p>The earth was <em>empty</em>, scripture says. But if the earth was covered in water, in what sense was it empty?</p>
+
+    <p>Water is not nothing. Water has mass. Water has weight. If I filled this room right now with water, we would not say the room was empty. We would say it was full. So what is scripture telling us when it calls an earth covered in water <em>empty</em>?</p>
+
+    <div class="diamond-highlight">
+      <div class="d-label">The Diamond of the Evening</div>
+      <p>Emptiness in scripture is not the absence of matter. It is the absence of the Son.</p>
+    </div>
+
+    <p>Read verse 2 again. Who is present? The Father. The Holy Spirit. Two Persons of the Trinity. Fully there. But the Son has not yet been introduced. And without the Son, scripture calls the earth <em>empty</em>. Even though it was covered in water.</p>
+
+    <p><strong>Where the Son is not, scripture calls it empty. No matter how full it looks.</strong></p>
+
+    <div class="highlight-box">
+      <span class="highlight-label">Press Into the Teenagers</span>
+      <p>A life can look full and still be empty. A life can have money. Beauty. Status. A good job and a good house. And scripture would still call that life empty if the Son has not yet been introduced into it.</p>
+    </div>
+
+    <p>The only thing that turns empty into full is not more stuff. It is the Son. The only thing that turns darkness into light is not more effort. It is the Son. The earth would not stop being empty until the Father spoke the Son into creation. And neither will you.</p>
+
+    <div class="question-box">
+      <div class="question-icon">💭</div>
+      <div class="question-content"><strong>Discussion Question</strong><p>"Have you ever looked at a life — your own, or someone you know — that had all the outside signs of fullness, but felt empty inside? What do you think was missing?"</p></div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="s4">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div class="section-title-block"><div class="section-tag">The Helper</div><h2>The Trinity Hovering</h2></div>
+    </div>
+    <div class="section-divider-line"></div>
+    <div class="leader-box"><strong>📖 Leader Instruction</strong>Introduce the Hebrew and the hovering image carefully. Hold the believer/seeker distinction when applying it.</div>
+
+    <p>The last line of verse 2 tells us someone was already there. <em>And the Spirit of God was hovering over the waters.</em> The Holy Spirit. The Helper we have come to know across every session we have shared at this Table. He was there from the beginning.</p>
+
+    <p>The Hebrew for <em>Spirit of God</em> is <em>ruach elohim</em>. <em>Ruach</em> means three things at once. <strong>Breath. Wind. Spirit.</strong> The same word scripture uses in Genesis 2:7 when God breathes life into Adam. The same word Jesus uses in John 20 when he breathes on his disciples and says <em>receive the Holy Spirit.</em></p>
+
+    <p>The word for <em>hovering</em> in the Hebrew is tender. It is the word scripture uses in Deuteronomy 32 for an eagle hovering over her young. A mother bird. Spreading her wings. Watching. Ready.</p>
+
+    <div class="highlight-box">
+      <span class="highlight-label">What This Reveals About the Helper</span>
+      <p>The Holy Spirit is not afraid of darkness. He hovers over it. Not because darkness is where he belongs, but because he knows what the Father is about to do.</p>
+    </div>
+
+    <div class="leader-box"><strong>⚠ Discipline #5 — Hovering OVER vs indwelling WITHIN</strong>Deliver these two paragraphs carefully. Honour both realities.</div>
+
+    <p><strong>For those around this Table who have received Christ</strong> — who have pulled up a chair at the Family Table and said yes to the Father — the Helper is no longer only hovering over you. He is living within you. That is what we discovered in Session 05 when we said the Table had become the Temple. The same <em>ruach elohim</em> that hovered over the waters now breathes inside every believer who has received Christ. You carry him with you into every dark room.</p>
+
+    <p><strong>For those around this Table who have not yet received Christ</strong> — the Helper is still at work in your life. He is still hovering. He is still attentive. He is the one who quietly draws us to Jesus. He has been hovering over you the way he hovered over the empty waters — ready for the moment you say yes. And the day you do say yes, he will stop hovering from without and move within.</p>
+
+    <div class="leader-box"><strong>📖 Leader Instruction</strong>Now show them the Trinity pattern in the first three verses — and the same pattern at Jesus's baptism.</div>
+
+    <p>Notice something stunning. In verse 1 we meet the <strong>Father</strong>. In verse 2 we meet the <strong>Holy Spirit</strong>. In verse 3 we will meet the <strong>Son</strong>. The Trinity is fully introduced in the first three verses of the Bible. Right from the beginning.</p>
+
+    <p>And notice the order. <strong>Father speaks. Spirit hovers. Son is spoken forth.</strong></p>
+
+    <div class="scripture">
+      <p>"As soon as Jesus was baptised, he went up out of the water. At that moment heaven was opened, and he saw the Spirit of God descending like a dove and alighting on him. And a voice from heaven said, 'This is my Son, whom I love; with him I am well pleased.'"</p>
+      <span class="ref">Matthew 3:16–17</span>
+    </div>
+
+    <p>Look for the pattern. The heavens open. The Spirit descends like a dove. The Father speaks — <em>this is my Son.</em> <strong>Father. Spirit. Son. The same order as Genesis 1.</strong> Scripture is woven together.</p>
+
+    <div class="highlight-box">
+      <span class="highlight-label">The Three in One</span>
+      <p>Without the Father, nothing is spoken. Without the Spirit, no breath, no hovering presence. Without the Son, no Light. No life. No way, no truth.</p>
+    </div>
+
+    <div class="question-box">
+      <div class="question-icon">💭</div>
+      <div class="question-content"><strong>Discussion Question</strong><p>"Where in your own life is the Spirit currently at work in something that still feels dark? If you have received Christ, he is within you in that place. If you are still finding your way to Christ, he is drawing you. Either way — can you name where you sense him moving?"</p></div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="s5">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div class="section-title-block"><div class="section-tag">The Son Spoken</div><h2>Let There Be Light</h2></div>
+    </div>
+    <div class="section-divider-line"></div>
+    <div class="leader-box"><strong>📖 Leader Instruction</strong>This is the climactic section. Build the anticipation. Keep the laugh line. Then protect the separation-not-destruction teaching carefully.</div>
+
+    <div class="scripture">
+      <p>"And God said, let there be light. And there was light."</p>
+      <span class="ref">Genesis 1:3</span>
+    </div>
+
+    <p>Six words from the mouth of God. And the entire universe is about to change.</p>
+
+    <p>For most of my life, I read these words as a simple instruction. God spoke, and photons appeared. But I want to show you something that changes the whole way you will ever read Genesis 1 again.</p>
+
+    <p><strong>Let there be light</strong> is not just the arrival of photons.</p>
+
+    <div class="scripture">
+      <p>"In the beginning was the Word, and the Word was with God, and the Word was God... In him was life, and that life was the light of all mankind."</p>
+      <span class="ref">John 1:1, 4</span>
+    </div>
+
+    <div class="scripture">
+      <p>"I am the light of the world. Whoever follows me will never walk in darkness, but will have the light of life."</p>
+      <span class="ref">John 8:12</span>
+    </div>
+
+    <div class="scripture">
+      <p>"The city does not need the sun or the moon to shine on it, for the glory of God gives it light, and the Lamb is its lamp."</p>
+      <span class="ref">Revelation 21:23</span>
+    </div>
+
+    <p>Four passages. From Genesis to Revelation. And they all tell us the same thing. <strong>The Light is a Person. The Light is the Son.</strong></p>
+
+    <div class="diamond-highlight">
+      <div class="d-label">The Second Diamond</div>
+      <p>"Let there be light" is the Father saying — Let my Son be.</p>
+    </div>
+
+    <p>Jesus is rushed into creation for the first time. The second Person of the Trinity steps into the world the Father has made. Light arrives in 0.00000000000001 milliseconds. Keep that laugh. The ridiculous speed is part of the teaching. When the Father speaks the Son, there is no delay.</p>
+
+    <div class="leader-box"><strong>⚠ Discipline #2 — Darkness is separated, not destroyed</strong>This is the critical theological moment. Protect it carefully.</div>
+
+    <div class="scripture">
+      <p>"God saw that the light was good, and he separated the light from the darkness."</p>
+      <span class="ref">Genesis 1:4</span>
+    </div>
+
+    <p>He <strong>separated</strong> the light from the darkness. Not destroyed. Not removed. Not got rid of. <em>Separated.</em> The Light arrived instantly when the Son was spoken. But the darkness did not vanish. The darkness was given its own place.</p>
+
+    <p>Both still exist. Verse 5 — <em>God called the light "day", and the darkness he called "night".</em> The Light overcame the darkness on the surface of the earth. But the darkness was not destroyed. It was separated into its own place.</p>
+
+    <div class="leader-box"><strong>📖 Leader Instruction</strong>Now open the Calvary echo. This is where the whole evening's theology comes together.</div>
+
+    <div class="scripture">
+      <p>"From noon until three in the afternoon darkness came over all the land."</p>
+      <span class="ref">Matthew 27:45</span>
+    </div>
+
+    <p>This was not a solar eclipse. An eclipse lasts a few minutes at most. This lasted three hours. The sun was still physically present in the sky. But it could not light the world.</p>
+
+    <p>Something far deeper than astronomy was happening. The Son — the Light of the world — was on the cross. And as he was dying, <strong>the darkness that had been separated in Genesis 1:4 was briefly unseparated.</strong> For three hours, the earth returned to the condition of Genesis 1:2. The Light was being removed. The Son was leaving the world. And the Genesis 1:2 darkness rushed back in.</p>
+
+    <div class="highlight-box">
+      <span class="highlight-label">What This Tells Us</span>
+      <p>The only thing holding back the Genesis 1:2 darkness from flooding the world again was the presence of the Son.</p>
+
+    </div>
+
+    <p>Three days later, on a Sunday morning, in a garden outside Jerusalem, the tomb is empty. The Son is alive again. <strong>The resurrection is a second "let there be light".</strong> The Father speaks his Son back into creation. And this time, the Light would never leave again.</p>
+
+    <p>This is why Jesus could say in John 14:6 — <em>I am the way, the truth, and the life. No one comes to the Father except through me.</em> Without him, no life. Without him, no way. Without him, no truth. The whole of creation leans on his presence. And this is why death itself has no sting (1 Corinthians 15:55). The Light of the world walked into death, and the darkness could not hold him.</p>
+
+    <div class="question-box">
+      <div class="question-icon">💭</div>
+      <div class="question-content"><strong>Discussion Question</strong><p>"Have you ever had a season in your life when the Light felt removed — when a Genesis 1:2 darkness seemed to come back over you? Where were you in that season? Can you trace the moment the Son was reintroduced to you?"</p></div>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="s6">
+    <div class="section-header">
+      <div class="section-number">6</div>
+      <div class="section-title-block"><div class="section-tag">The Title of the Evening</div><h2>The First Good</h2></div>
+    </div>
+    <div class="section-divider-line"></div>
+    <div class="leader-box"><strong>📖 Leader Instruction</strong>Deliver the Mark 10 connection carefully. This is Victor's insight — Jesus's reply only makes sense in light of Genesis 1:4.</div>
+
+    <p>So the Son has been spoken. The Light has arrived. The darkness has been separated. And now the Father does something he has not done yet in the whole Bible. He says one new word.</p>
+
+    <div class="scripture">
+      <p>"God saw that the light was good."</p>
+      <span class="ref">Genesis 1:4</span>
+    </div>
+
+    <p><strong>Good.</strong> That is the first time that word appears in scripture. Not in verse 1. Not in verse 2. Not in verse 3. Only here, after the Father has looked at what he just spoke, does he say it. Of all the words he could have chosen for his very first evaluation in the whole Bible, he chose that one. And of all the things he could have attached it to, he attached it to the Son.</p>
+
+    <div class="diamond-highlight">
+      <div class="d-label">The Third Diamond</div>
+      <p>The first thing ever called good in the Bible is the Son.</p>
+    </div>
+
+    <div class="scripture">
+      <p>"As Jesus started on his way, a man ran up to him and fell on his knees before him. 'Good teacher,' he asked, 'what must I do to inherit eternal life?' 'Why do you call me good?' Jesus answered. 'No one is good — except God alone.'"</p>
+      <span class="ref">Mark 10:17–18</span>
+    </div>
+
+    <p>For years I read Jesus's reply and thought he was deflecting. But look at it with Genesis 1:4 in your mind.</p>
+
+    <p>Jesus is not deflecting. Jesus is testing the man. He is asking a question deeper than the one he thought he was asking. <strong>Do you know what you have just called me?</strong></p>
+
+    <p>Because the only Being in the whole of scripture to whom the word <em>good</em> has ever been attached as his nature is God himself. And the very first time that word appeared — in Genesis 1:4 — the Father attached it to the Light he had just spoken. To his Son.</p>
+
+    <div class="highlight-box">
+      <span class="highlight-label">What Jesus Was Really Saying</span>
+      <p>"If you call me good, you are calling me God. Goodness is a divine property. Only God carries it."</p>
+    </div>
+
+    <p>Scripture is woven together. The Son who was called good at the beginning of time is the same Son who, on a dusty Galilean road, probes a kneeling man about whether he knows what word he just used.</p>
+
+    <div class="leader-box"><strong>📖 Leader Instruction</strong>Sketch the arc of "good" through Genesis 1 — leading toward the "very good" of verse 31 that we will unpack in March.</div>
+
+    <p>Across the rest of Genesis 1, the Father will say <em>good</em> again and again. When the dry ground appears. When the plants grow. When the sun and moon burn. When the fish and birds and animals move. But there is one declaration above all the others. The seventh and final use of the word in Genesis 1. In verse 31, after the Father has created humankind in his own image — <em>God saw all that he had made, and it was very good.</em></p>
+
+    <p>Not just good. <strong>Very good.</strong> The highest declaration in all of Genesis 1. Reserved for the moment when his image bearers were finally placed at the Table. We are going to walk through that <em>very good</em> carefully in March.</p>
+
+    <div class="highlight-box">
+      <span class="highlight-label">For the Teenagers</span>
+      <p>The Son is the first good. The Family is the final very good. The whole of Genesis 1 is bracketed by these two declarations.</p>
+    </div>
+
+    <p>When the Father calls you <em>good</em>, he is not flattering you. He is recognising the image of the Son in you. When the Helper is slowly shaping you into something that looks more like Jesus, you are being made into the Father's definition of good. Not the world's. His.</p>
+
+    <p>Goodness, in scripture, is not a long list of moral achievements. Goodness is the imprint of the Son. Wherever the Son is, goodness is.</p>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="s7">
+    <div class="section-header">
+      <div class="section-number">7</div>
+      <div class="section-title-block"><div class="section-tag">To Close</div><h2>Closing Reflection · The Light at the Beginning of Everything</h2></div>
+    </div>
+    <div class="section-divider-line"></div>
+    <div class="leader-box"><strong>📖 Leader Instruction</strong>Read this slowly. This is the landing of the whole evening.</div>
+
+    <div class="reflection-box">
+      <p>We have walked a long way together this evening. We began with the first three words of the Bible — and discovered that the very first thing God created was time itself.</p>
+      <p>We sat with the full stop at the end of verse 1. We held that silence. We looked at the state of the earth — formless, empty, covered in water, in total darkness. And we saw that empty, in scripture, is not what we thought. <em>Empty is not the absence of matter. Empty is the absence of the Son.</em></p>
+      <p>We saw the Holy Spirit hovering over that dark earth. Not far away. Hovering like a mother bird over her young. Attentive. Alert. The Helper was already there — before the Light arrived.</p>
+      <p>Then we heard the Father speak. <em>Let there be light.</em> And we realised what he was really saying. <em>Let my Son be.</em> And the Son arrived instantly. The Light stepped into creation. The darkness was separated into its own place.</p>
+      <p>And then the Father looked at the Son he had just spoken into the world. And he said the first evaluative word that would ever appear in scripture. <em>Good.</em> The first good was not a tree. The first good was not a star. The first good was the Son.</p>
+      <p>This whole chapter, this whole evening, this whole three-month arc that we are only just beginning — all of it is happening in service of one thing. The Father is preparing a Table for a Family. The Son was the first good — because without him there is no Table. Without him there is no Light to sit by. Without him there is no way home.</p>
+      <p>But the Son is here. He has been spoken. He has arrived. And he came for one reason. To prepare a seat for you.</p>
+      <div class="final-question">
+        <p>"I am a Christian because God is building a Family, and he has invited me to come home."</p>
+      </div>
+    </div>
+
+    <div class="leader-box"><strong>⚠ Three Postures Around the Table</strong>Speak carefully to each group. Different pastoral tones required.</div>
+
+    <p><strong>To those who have already received Christ.</strong> The Helper is within you. You carry the Light inside you into every room you enter this week. The first good is in you. When you feel darkness returning around you, remember — the Light has been separated from the darkness since Genesis 1:4. You are carrying a victory, not a question.</p>
+
+    <p><strong>To those who have not yet received Christ but feel the Helper drawing you.</strong> He has been hovering over you. Scripture called the state of the earth before the Light arrived <em>empty.</em> Not because the water was missing. Because the Son had not yet been introduced. This evening may be the evening you let the Father speak <em>let my Son be</em> over your own life. Say yes in your own heart tonight. You do not need a stage. You just need a sincere word.</p>
+
+    <p><strong>To those who have been running in circles around the Table for years without ever sitting down.</strong> The Son was called <em>good</em> in Genesis 1:4 for you too. Do not delay the yes. Whichever of those three you are — the Father is at the head of the Table waiting. The Son is seated beside him. The Spirit is moving in this room right now.</p>
+
+    <div class="fathers-note">
+      <h3>✍ A Note for the Facilitator — Your Personal Moment</h3>
+      <p>Share briefly — was there a moment in your own life when you understood for the first time that Jesus was not just a teacher or a prophet, but the Light of the world, the Son of God, the first good? Or was there a season when a Genesis 1:2 darkness came back over you, and the Father spoke <em>let there be light</em> again? How did he reintroduce the Son to you in that season? Two or three honest sentences from a father who has walked this road will land deeper than everything else this evening combined.</p>
+    </div>
+
+    <div class="highlight-box" style="margin-top:40px;">
+      <span class="highlight-label">A Final Word</span>
+      <p>Nine months. Nine sessions. The Light has been spoken. The Table is set. And the Family is gathering. Lead well, Victor. 🪑✨</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>The Table · <a href="../index.html">thetable-hub.github.io/session-01</a> · Encounter. Community. Truth.</p>
+</footer>
+
+</body>
+</html>
