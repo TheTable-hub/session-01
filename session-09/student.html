@@ -3,117 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Prep Guide — Session 09 | The Table</title>
+<title>Student Prep Guide — Session 01 | The Table</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy:#1a1a2e;--navy-mid:#16213e;--gold:#ffb432;--gold-dark:#c9922a;
-  --gold-light:#ffd166;--latte:#fdf8f3;--latte-dark:#f0e8dc;
-  --latte-mid:#e8ddd0;--text:#2c2c2c;--text-light:#6b5b45;
-  --white:#ffffff;--border:#e0d4c4;
-  --cosmic-deep:#0a0e1a;--cosmic-mid:#1a1f3a;--cosmic-light:#2a3155;
-  --dawn-amber:#e8a844;--dawn-gold:#ffd166;--dawn-rose:#f4a56d;
-  --star-white:#f8f0db;--ember:#f39c12;
+  --navy: #1a1a2e; --navy-mid: #16213e; --gold: #ffb432; --gold-dark: #c9922a;
+  --gold-light: #ffd166; --latte: #fdf8f3; --latte-dark: #f0e8dc;
+  --latte-mid: #e8ddd0; --text: #2c2c2c; --text-light: #6b5b45;
+  --white: #ffffff; --border: #e0d4c4;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:'Inter',sans-serif;background:var(--latte);color:var(--text);line-height:1.7;}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--latte); color: var(--text); line-height: 1.7; }
 
-nav{background:rgba(253,248,243,0.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-logo-text{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--navy);letter-spacing:2px;}
-.nav-back{font-size:13px;font-weight:600;color:var(--text-light);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.2s;}
-.nav-back:hover{color:var(--navy);}
+nav { background: rgba(253,248,243,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-text { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy); letter-spacing: 2px; }
+.nav-back { font-size: 13px; font-weight: 600; color: var(--text-light); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+.nav-back:hover { color: var(--navy); }
 
-.cover{background:linear-gradient(170deg,var(--cosmic-deep) 0%,var(--cosmic-mid) 45%,#4a3b1f 75%,var(--dawn-amber) 100%);padding:80px 40px 70px;text-align:center;position:relative;overflow:hidden;}
-.cover::before{content:'';position:absolute;top:30%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(255,209,102,0.3),transparent 60%);border-radius:50%;pointer-events:none;}
-.cover::after{content:'';position:absolute;top:15%;left:15%;width:3px;height:3px;background:white;border-radius:50%;box-shadow:120px 40px 0 rgba(255,255,255,0.7),240px 80px 0 rgba(255,255,255,0.5),360px 20px 0 rgba(255,255,255,0.8),480px 90px 0 rgba(255,255,255,0.6),600px 60px 0 rgba(255,255,255,0.5),80px 150px 0 rgba(255,255,255,0.6),320px 200px 0 rgba(255,255,255,0.5),540px 160px 0 rgba(255,255,255,0.7);pointer-events:none;}
-.cover-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dawn-gold);background:rgba(255,209,102,0.15);border:1px solid rgba(255,209,102,0.4);padding:6px 18px;border-radius:30px;margin-bottom:28px;position:relative;z-index:2;}
-.cover h1{font-family:'Playfair Display',serif;font-size:56px;color:var(--white);line-height:1.1;margin-bottom:18px;font-style:italic;position:relative;z-index:2;text-shadow:0 2px 20px rgba(255,209,102,0.3);}
-.cover h1 span{font-style:normal;color:var(--dawn-gold);}
-.cover-sub{font-family:'Lora',serif;font-size:17px;color:rgba(255,255,255,0.78);font-style:italic;margin-bottom:10px;position:relative;z-index:2;}
-.cover-scriptures{font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,0.55);letter-spacing:2px;margin-bottom:36px;position:relative;z-index:2;}
-.cover-meta{display:inline-flex;gap:36px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,209,102,0.25);border-radius:12px;padding:18px 32px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2;backdrop-filter:blur(4px);}
-.cover-meta-item{text-align:center;}
-.cover-meta-item .val{font-family:'Playfair Display',serif;font-size:18px;color:var(--white);font-weight:700;}
-.cover-meta-item .lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:3px;}
+.cover { background: linear-gradient(150deg, var(--navy) 0%, var(--navy-mid) 100%); padding: 80px 40px 70px; text-align: center; position: relative; overflow: hidden; }
+.cover::after { content: ''; position: absolute; bottom: -80px; right: -80px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,180,50,0.12), transparent 70%); border-radius: 50%; }
+.cover-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); background: rgba(255,180,50,0.15); border: 1px solid rgba(255,180,50,0.3); padding: 6px 18px; border-radius: 30px; margin-bottom: 28px; }
+.cover h1 { font-family: 'Playfair Display', serif; font-size: 52px; color: var(--white); line-height: 1.15; margin-bottom: 18px; font-style: italic; }
+.cover h1 span { font-style: normal; color: var(--gold); }
+.cover-sub { font-family: 'Lora', serif; font-size: 18px; color: rgba(255,255,255,0.65); font-style: italic; margin-bottom: 36px; }
+.cover-meta { display: inline-flex; gap: 36px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 32px; }
+.cover-meta-item { text-align: center; }
+.cover-meta-item .val { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--white); font-weight: 700; }
+.cover-meta-item .lbl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 3px; }
 
-.main{max-width:760px;margin:0 auto;padding:70px 40px 100px;}
+.main { max-width: 760px; margin: 0 auto; padding: 70px 40px 100px; }
 
-.welcome-box{background:var(--white);border-radius:16px;border:1px solid var(--border);padding:40px;margin-bottom:50px;border-top:4px solid var(--dawn-amber);}
-.welcome-box h2{font-family:'Playfair Display',serif;font-size:26px;color:var(--navy);margin-bottom:14px;}
-.welcome-box p{font-family:'Lora',serif;font-size:16px;color:var(--text-light);line-height:1.9;font-style:italic;}
-.welcome-box p+p{margin-top:14px;}
+.welcome-box { background: var(--white); border-radius: 16px; border: 1px solid var(--border); padding: 40px; margin-bottom: 50px; border-top: 4px solid var(--gold); }
+.welcome-box h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 14px; }
+.welcome-box p { font-family: 'Lora', serif; font-size: 16px; color: var(--text-light); line-height: 1.9; font-style: italic; }
 
-.section-divider{display:flex;align-items:center;gap:16px;margin:50px 0 32px;}
-.section-divider .divider-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dawn-amber);white-space:nowrap;}
-.section-divider::before,.section-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.section-divider { display: flex; align-items: center; gap: 16px; margin: 50px 0 32px; }
+.section-divider .divider-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dark); white-space: nowrap; }
+.section-divider::before, .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-.reading-list{display:flex;flex-direction:column;gap:14px;margin-bottom:50px;}
-.reading-item{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:22px 26px;display:flex;gap:20px;align-items:flex-start;transition:all 0.2s;}
-.reading-item:hover{border-color:var(--dawn-amber);transform:translateX(4px);}
-.reading-num{width:36px;height:36px;background:var(--navy);color:var(--dawn-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;flex-shrink:0;}
-.reading-content .ref{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dawn-amber);margin-bottom:4px;}
-.reading-content h4{font-family:'Playfair Display',serif;font-size:18px;color:var(--navy);margin-bottom:6px;}
-.reading-content p{font-size:14px;color:var(--text-light);line-height:1.7;}
+.reading-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 50px; }
+.reading-item { background: var(--white); border-radius: 12px; border: 1px solid var(--border); padding: 22px 26px; display: flex; gap: 20px; align-items: flex-start; cursor: pointer; transition: all 0.2s; }
+.reading-item:hover { border-color: var(--gold); transform: translateX(4px); }
+.reading-num { width: 36px; height: 36px; background: var(--navy); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+.reading-content .ref { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 4px; }
+.reading-content h4 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--navy); margin-bottom: 6px; }
+.reading-content p { font-size: 14px; color: var(--text-light); line-height: 1.7; }
 
-.arc-box{background:linear-gradient(135deg,var(--cosmic-deep),var(--cosmic-mid));border-radius:16px;padding:44px;margin-bottom:50px;color:var(--white);position:relative;overflow:hidden;}
-.arc-box::before{content:'';position:absolute;top:-40px;right:-40px;width:220px;height:220px;background:radial-gradient(circle,rgba(255,209,102,0.12),transparent 70%);border-radius:50%;}
-.arc-box .a-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dawn-gold);font-weight:700;margin-bottom:18px;text-align:center;position:relative;z-index:1;}
-.arc-box h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--white);text-align:center;margin-bottom:14px;font-style:italic;position:relative;z-index:1;}
-.arc-box>p{font-family:'Lora',serif;font-size:15px;color:rgba(255,255,255,0.7);line-height:1.85;font-style:italic;text-align:center;margin-bottom:24px;position:relative;z-index:1;}
-.arc-list{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1;}
-.arc-row{background:rgba(255,255,255,0.05);border:1px solid rgba(255,209,102,0.2);border-radius:10px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;}
-.arc-row.active{background:rgba(255,209,102,0.1);border-color:rgba(255,209,102,0.5);}
-.arc-num{width:32px;height:32px;background:var(--dawn-gold);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;font-family:'Playfair Display',serif;}
-.arc-content h4{font-size:14px;color:var(--dawn-gold);font-weight:700;margin-bottom:4px;font-family:'Inter',sans-serif;}
-.arc-content p{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.65;margin:0;font-family:'Lora',serif;font-style:italic;}
+.context-box { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); border-radius: 16px; padding: 40px; margin-bottom: 50px; color: white; }
+.context-box .context-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 14px; }
+.context-box h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--white); margin-bottom: 16px; }
+.context-box p { font-family: 'Lora', serif; font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.85; font-style: italic; }
+.context-box p + p { margin-top: 14px; }
 
-.diamond-box{background:var(--white);border:2px solid var(--dawn-amber);border-radius:16px;padding:36px;margin-bottom:28px;text-align:center;position:relative;}
-.diamond-box::before{content:'"';position:absolute;top:-30px;left:30px;font-size:80px;color:var(--dawn-amber);font-family:'Playfair Display',serif;line-height:1;background:var(--latte);padding:0 10px;}
-.diamond-box .d-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dawn-amber);font-weight:700;margin-bottom:14px;}
-.diamond-box p{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);line-height:1.5;font-style:italic;margin:0;}
+.questions-list { display: flex; flex-direction: column; gap: 20px; margin-bottom: 50px; }
+.question-item { background: var(--white); border-radius: 12px; border: 1px solid var(--border); padding: 28px 30px; border-left: 4px solid var(--gold); }
+.question-item .q-num { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 10px; }
+.question-item p { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--navy); line-height: 1.5; font-style: italic; }
+.question-item .q-note { font-family: 'Lora', serif; font-size: 13px; color: var(--text-light); margin-top: 10px; font-style: italic; }
 
-.sections-box{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:36px;margin-bottom:50px;}
-.sections-box .s-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dawn-amber);font-weight:700;margin-bottom:20px;text-align:center;}
-.sections-box h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);text-align:center;margin-bottom:24px;font-style:italic;}
-.sections-list{display:flex;flex-direction:column;gap:12px;}
-.section-item{display:flex;gap:16px;align-items:flex-start;padding:14px;border-radius:10px;background:var(--latte);transition:all 0.2s;}
-.section-item:hover{background:var(--latte-dark);}
-.section-item-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--dawn-amber);min-width:28px;line-height:1;margin-top:2px;}
-.section-item-content h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);margin-bottom:4px;font-style:italic;}
-.section-item-content p{font-size:13px;color:var(--text-light);line-height:1.6;margin:0;}
+.expect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 50px; }
+.expect-item { background: var(--white); border-radius: 12px; border: 1px solid var(--border); padding: 22px; }
+.expect-item .e-icon { width: 38px; height: 38px; background: var(--latte-dark); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+.expect-item h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; letter-spacing: 0.3px; }
+.expect-item p { font-size: 13px; color: var(--text-light); line-height: 1.7; }
 
-.questions-list{display:flex;flex-direction:column;gap:20px;margin-bottom:50px;}
-.question-item{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:28px 30px;border-left:4px solid var(--dawn-amber);}
-.question-item .q-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dawn-amber);margin-bottom:10px;}
-.question-item p{font-family:'Playfair Display',serif;font-size:19px;color:var(--navy);line-height:1.5;font-style:italic;}
-.question-item .q-note{font-family:'Lora',serif;font-size:13px;color:var(--text-light);margin-top:10px;font-style:italic;}
+.prayer-box { background: var(--latte-dark); border-radius: 16px; border: 1px solid var(--border); padding: 40px; text-align: center; margin-bottom: 40px; }
+.prayer-box .prayer-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; margin-bottom: 20px; }
+.prayer-box p { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--navy); line-height: 1.8; font-style: italic; }
 
-.expect-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:50px;}
-.expect-item{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:22px;}
-.expect-item .e-icon{width:38px;height:38px;background:var(--latte-dark);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
-.expect-item h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px;}
-.expect-item p{font-size:13px;color:var(--text-light);line-height:1.7;}
+.session-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--border); }
+.btn-primary { background: var(--navy); color: var(--gold); padding: 13px 26px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; transition: all 0.2s; display: inline-block; }
+.btn-primary:hover { background: var(--navy-mid); }
+.btn-outline { background: transparent; color: var(--navy); padding: 13px 26px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; border: 2px solid var(--navy); transition: all 0.2s; display: inline-block; }
+.btn-outline:hover { background: var(--navy); color: var(--gold); }
 
-.prayer-box{background:var(--latte-dark);border-radius:16px;border:1px solid var(--border);padding:40px;text-align:center;margin-bottom:40px;}
-.prayer-box .prayer-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dawn-amber);font-weight:700;margin-bottom:20px;}
-.prayer-box p{font-family:'Playfair Display',serif;font-size:18px;color:var(--navy);line-height:1.8;font-style:italic;}
+footer { background: var(--navy); padding: 36px 40px; text-align: center; }
+footer p { font-family: 'Lora', serif; font-size: 13px; color: rgba(255,255,255,0.4); font-style: italic; }
+footer a { color: var(--gold-dark); text-decoration: none; }
 
-.session-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--border);}
-.btn-outline{background:transparent;color:var(--navy);padding:13px 26px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;border:2px solid var(--navy);transition:all 0.2s;display:inline-block;}
-.btn-outline:hover{background:var(--navy);color:var(--dawn-gold);}
-
-footer{background:var(--navy);padding:36px 40px;text-align:center;}
-footer p{font-family:'Lora',serif;font-size:13px;color:rgba(255,255,255,0.4);font-style:italic;}
-footer a{color:var(--gold-dark);text-decoration:none;}
-
-@media(max-width:700px){
-  nav{padding:0 20px;}
-  .cover{padding:60px 24px 50px;}.cover h1{font-size:36px;}
-  .main{padding:50px 20px 80px;}
-  .expect-grid{grid-template-columns:1fr;}
-  .session-actions{flex-direction:column;align-items:center;}
+@media (max-width: 700px) {
+  nav { padding: 0 20px; }
+  .cover { padding: 60px 24px 50px; }
+  .cover h1 { font-size: 36px; }
+  .cover-meta { flex-direction: column; gap: 18px; padding: 20px; }
+  .main { padding: 50px 20px 80px; }
+  .expect-grid { grid-template-columns: 1fr; }
+  .session-actions { flex-direction: column; align-items: center; }
 }
 </style>
 </head>
@@ -137,24 +114,35 @@ footer a{color:var(--gold-dark);text-decoration:none;}
 </nav>
 
 <div class="cover">
-  <div class="cover-badge">Session 09 · Student Prep Guide · January 2027</div>
-  <h1>"The First<br><span>Good"</span></h1>
-  <p class="cover-sub">A Deep Walk Through Genesis 1:1–4</p>
-  <p class="cover-scriptures">Genesis 1 · John 1 · John 8 · Matthew 3 · Matthew 27 · Mark 10 · Revelation 21</p>
+  <div class="cover-badge">Session 01 · Student Prep Guide · April 2026</div>
+  <h1>"Who Do You Say<br><span>That I Am?"</span></h1>
+  <p class="cover-sub">Prepare your heart before we gather at The Table.</p>
   <div class="cover-meta">
-    <div class="cover-meta-item"><div class="val">3 Jan</div><div class="lbl">Session Date</div></div>
-    <div class="cover-meta-item"><div class="val">4–6pm</div><div class="lbl">Time</div></div>
-    <div class="cover-meta-item"><div class="val">7</div><div class="lbl">Passages</div></div>
-    <div class="cover-meta-item"><div class="val">3</div><div class="lbl">Questions</div></div>
+    <div class="cover-meta-item">
+      <div class="val">5 Apr</div>
+      <div class="lbl">Session Date</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="val">2 hrs</div>
+      <div class="lbl">Together</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="val">4</div>
+      <div class="lbl">Passages</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="val">3</div>
+      <div class="lbl">Questions</div>
+    </div>
   </div>
 </div>
 
 <div class="main">
 
   <div class="welcome-box">
-    <h2>Family, welcome into 2027.</h2>
-    <p>This is our first gathering of a new year. Our ninth time together around this Table. And the beginning of something we will walk together for three full months.</p>
-    <p>We are going to zoom in on Act One of the story we told in November. Creation. Genesis chapter 1. The place where everything begins. By the end of March, you will understand why the whole Family Table exists in the first place — and you will see that the Son has been coming for you since the first three words of the Bible.</p>
+    <h2>Before you pull up a chair...</h2>
+    <p>This guide is not homework. It is an invitation. Spend some time with the passages below before we gather. Let them sit with you. Let them ask their questions. You do not need to arrive with answers — you need to arrive with an honest curiosity and a willingness to follow the evidence wherever it leads.</p>
+    <p style="margin-top:14px;">Bring your Bible, bring your questions, and bring yourself. That is enough.</p>
   </div>
 
   <div class="section-divider"><span class="divider-label">Step 1 — Read</span></div>
@@ -163,223 +151,102 @@ footer a{color:var(--gold-dark);text-decoration:none;}
     <div class="reading-item">
       <div class="reading-num">1</div>
       <div class="reading-content">
-        <div class="ref">Genesis 1:1–4</div>
-        <h4>The first four verses of the Bible.</h4>
-        <p>Read them slowly. Notice the full stop after verse 1. Notice the state of the earth in verse 2. Notice the moment the Father speaks the Light. Notice the first time the word <em>good</em> appears in scripture.</p>
+        <div class="ref">John 8:48–59</div>
+        <h4>Before Abraham was — I am.</h4>
+        <p>Read the full exchange between Jesus and the religious leaders. Pay attention to what triggers their reaction at the end of the passage. It is not what most people expect.</p>
       </div>
     </div>
     <div class="reading-item">
       <div class="reading-num">2</div>
       <div class="reading-content">
-        <div class="ref">John 1:1–5</div>
-        <h4>The Word who was the Light.</h4>
-        <p>John's gospel opens by walking us right back to Genesis 1. <em>In him was life, and that life was the light of all mankind.</em> Keep this in your mind as you read the Genesis account.</p>
+        <div class="ref">John 10:22–39</div>
+        <h4>I and the Father are one.</h4>
+        <p>A short, loaded passage. Read the crowd's response carefully — verse 33 especially. They say something very specific about what they understood Jesus to mean.</p>
       </div>
     </div>
     <div class="reading-item">
       <div class="reading-num">3</div>
       <div class="reading-content">
-        <div class="ref">John 8:12</div>
-        <h4>Jesus names himself.</h4>
-        <p><em>I am the light of the world.</em> Six words that unlock what the Father was really saying in Genesis 1:3.</p>
+        <div class="ref">Mark 2:1–12</div>
+        <h4>Your sins are forgiven.</h4>
+        <p>A paralysed man. A crowded room. Four friends with enormous faith. And then four words from Jesus that change everything — long before the healing happens.</p>
       </div>
     </div>
     <div class="reading-item">
       <div class="reading-num">4</div>
       <div class="reading-content">
-        <div class="ref">Matthew 3:16–17</div>
-        <h4>The baptism of Jesus.</h4>
-        <p>Watch the order — the heavens open, the Spirit descends, the Father speaks. Same order as Genesis 1. Scripture is woven together.</p>
-      </div>
-    </div>
-    <div class="reading-item">
-      <div class="reading-num">5</div>
-      <div class="reading-content">
-        <div class="ref">Matthew 27:45</div>
-        <h4>The three hours of darkness.</h4>
-        <p>When the Son was removed from the world on a Friday afternoon, the Genesis 1:2 darkness briefly returned. Read it carefully.</p>
-      </div>
-    </div>
-    <div class="reading-item">
-      <div class="reading-num">6</div>
-      <div class="reading-content">
-        <div class="ref">Mark 10:17–18</div>
-        <h4>"Why do you call me good?"</h4>
-        <p>A man kneels before Jesus and calls him <em>good teacher</em>. Jesus's reply makes no sense until you remember the first time God used the word <em>good</em> in Genesis 1:4.</p>
-      </div>
-    </div>
-    <div class="reading-item">
-      <div class="reading-num">7</div>
-      <div class="reading-content">
-        <div class="ref">Revelation 21:23</div>
-        <h4>The Lamb is the lamp.</h4>
-        <p>At the end of the story, in the new Jerusalem, there is no sun and no moon. The Lamb himself gives the light. The Son who was the first Light will be the final Light. Read with wonder.</p>
+        <div class="ref">John 20:24–29</div>
+        <h4>My Lord and my God.</h4>
+        <p>Thomas — the great doubter — has the most direct encounter of all. Read what he says, and notice what Jesus does not say in response. That silence is the point.</p>
       </div>
     </div>
   </div>
 
-  <div class="section-divider"><span class="divider-label">Step 2 — The Three-Session Arc</span></div>
+  <div class="section-divider"><span class="divider-label">Step 2 — Background</span></div>
 
-  <div class="arc-box">
-    <div class="a-label">Where This Session Sits</div>
-    <h3>One chapter. Three months.</h3>
-    <p>Genesis 1 is too deep for one evening. We will walk it over three gatherings — January, February, and March — and close with the Family seated at the Table.</p>
-    <div class="arc-list">
-      <div class="arc-row active">
-        <div class="arc-num">9</div>
-        <div class="arc-content">
-          <h4>January · "The First Good"</h4>
-          <p>Genesis 1:1–4. Time, the pause, the Spirit hovering, the Son spoken into light, and the first use of <em>good</em> in scripture.</p>
-        </div>
-      </div>
-      <div class="arc-row">
-        <div class="arc-num">10</div>
-        <div class="arc-content">
-          <h4>February · Session 10</h4>
-          <p>Genesis 1:5 onwards. The shaping of the earth. Separation of the waters. Dry land. Plants. Stars. Fish and birds and animals.</p>
-        </div>
-      </div>
-      <div class="arc-row">
-        <div class="arc-num">11</div>
-        <div class="arc-content">
-          <h4>March · Session 11</h4>
-          <p>Genesis 2. Man created and formed. The Family finally seated at the Family Table the Father has been preparing since verse one.</p>
-        </div>
-      </div>
-    </div>
+  <div class="context-box">
+    <div class="context-label">What This Session Is About</div>
+    <h3>The question that divides the world.</h3>
+    <p>Jesus is the most talked-about, written-about, argued-about figure in all of human history. Almost every major faith tradition has something to say about him. Most agree he was real. Many agree he was remarkable. The dividing question is the one he himself forced: was he simply a great teacher and chosen messenger — or was he something else entirely?</p>
+    <p>In the first century, Jewish theology had a clear category for someone like Jesus: the Messiah — God's anointed representative. A human being, chosen and sent. Not God himself. So the question we need to sit with is this: did Jesus fit into that category — or did he break it? We will examine four moments where he seems to have broken it deliberately. Come ready to engage them honestly.</p>
   </div>
 
-  <div class="section-divider"><span class="divider-label">Step 3 — The Diamonds</span></div>
-
-  <div class="diamond-box">
-    <div class="d-label">The First Diamond</div>
-    <p>Emptiness in scripture is not the absence of matter. It is the absence of the Son.</p>
-  </div>
-
-  <div class="diamond-box">
-    <div class="d-label">The Second Diamond</div>
-    <p>"Let there be light" is the Father saying — Let my Son be.</p>
-  </div>
-
-  <div class="diamond-box" style="margin-bottom:50px;">
-    <div class="d-label">The Third Diamond</div>
-    <p>The first thing ever called good in the Bible is the Son.</p>
-  </div>
-
-  <div class="section-divider"><span class="divider-label">Step 4 — What We Will Walk Through</span></div>
-
-  <div class="sections-box">
-    <div class="s-label">The Seven Movements of the Evening</div>
-    <h3>From the first three words to the first good.</h3>
-    <div class="sections-list">
-      <div class="section-item">
-        <div class="section-item-num">1</div>
-        <div class="section-item-content">
-          <h4>The First Thing God Created Was Time</h4>
-          <p>Before there was a beginning, there was no time. God created the clock itself.</p>
-        </div>
-      </div>
-      <div class="section-item">
-        <div class="section-item-num">2</div>
-        <div class="section-item-content">
-          <h4>The Pause After Verse 1</h4>
-          <p>The full stop before the next word. A deliberate silence. The Father who is not in a hurry.</p>
-        </div>
-      </div>
-      <div class="section-item">
-        <div class="section-item-num">3</div>
-        <div class="section-item-content">
-          <h4>Dark, Formless, Empty</h4>
-          <p>The state of the earth. And the theological definition of emptiness that explains everything.</p>
-        </div>
-      </div>
-      <div class="section-item">
-        <div class="section-item-num">4</div>
-        <div class="section-item-content">
-          <h4>The Trinity Hovering</h4>
-          <p>The Holy Spirit over the waters. The Father, Spirit, Son pattern we see at Jesus's baptism too.</p>
-        </div>
-      </div>
-      <div class="section-item">
-        <div class="section-item-num">5</div>
-        <div class="section-item-content">
-          <h4>Let There Be Light</h4>
-          <p>The Father speaks the Son into creation. The darkness is separated, not destroyed. Calvary echoes.</p>
-        </div>
-      </div>
-      <div class="section-item">
-        <div class="section-item-num">6</div>
-        <div class="section-item-content">
-          <h4>The First Good</h4>
-          <p>The word the Father used for his Son. And why Jesus asks a kneeling man, <em>why do you call me good?</em></p>
-        </div>
-      </div>
-      <div class="section-item">
-        <div class="section-item-num">7</div>
-        <div class="section-item-content">
-          <h4>Closing Reflection</h4>
-          <p>The Light at the beginning of everything. And the invitation that reaches into this coming week.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-divider"><span class="divider-label">Step 5 — Journal</span></div>
+  <div class="section-divider"><span class="divider-label">Step 3 — Journal</span></div>
 
   <div class="questions-list">
     <div class="question-item">
       <div class="q-num">Question 1</div>
-      <p>"What was the first thing God ever created? Before you read on, try to answer this in your own voice. Then read Genesis 1:1 with fresh eyes."</p>
-      <div class="q-note">The answer is not in the words of verse 1. It is hiding in the first three words.</div>
+      <p>"Why do you think the question of who Jesus is still matters today — two thousand years later?"</p>
+      <p class="q-note">There is no right answer here. Write what you actually think, not what you think you should think.</p>
     </div>
     <div class="question-item">
       <div class="q-num">Question 2</div>
-      <p>"Think of a season in your own life when things felt empty, even though your schedule was full. Looking back now — what was really missing?"</p>
-      <div class="q-note">The Diamond: Emptiness is not the absence of matter. It is the absence of the Son.</div>
+      <p>"What is the difference between admiring Jesus as a great teacher and actually following him as Lord?"</p>
+      <p class="q-note">Think about what each option costs. And what each one gives.</p>
     </div>
     <div class="question-item">
       <div class="q-num">Question 3</div>
-      <p>"When you catch yourself using the word <em>good</em> this week — about a meal, a friend, yourself — can you hear it as an echo of the word God first used of his Son?"</p>
-      <div class="q-note">In Mark 10, Jesus asked a man exactly this question. Sit with his reply.</div>
+      <p>"If Jesus really is God — not just a good man — how does that change things for you personally?"</p>
+      <p class="q-note">Be honest. This is the question the whole session is building toward.</p>
     </div>
   </div>
 
-  <div class="section-divider"><span class="divider-label">Step 6 — Come Ready</span></div>
+  <div class="section-divider"><span class="divider-label">Step 4 — Come Ready</span></div>
 
   <div class="expect-grid">
     <div class="expect-item">
       <div class="e-icon">
-        <svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="2" width="14" height="16" rx="2" fill="none" stroke="#e8a844" stroke-width="1.3"/><line x1="7" y1="7" x2="13" y2="7" stroke="#e8a844" stroke-width="1.1" stroke-linecap="round"/><line x1="7" y1="10" x2="13" y2="10" stroke="#e8a844" stroke-width="1.1" stroke-linecap="round"/></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="2" width="14" height="16" rx="2" fill="none" stroke="#c9922a" stroke-width="1.3"/><line x1="7" y1="7" x2="13" y2="7" stroke="#c9922a" stroke-width="1.1" stroke-linecap="round"/><line x1="7" y1="10" x2="13" y2="10" stroke="#c9922a" stroke-width="1.1" stroke-linecap="round"/></svg>
       </div>
       <h4>Bring your Bible</h4>
-      <p>We will work through Genesis 1, John 1, John 8, Matthew 3, Matthew 27, Mark 10 and Revelation 21 together. Any translation you are comfortable with.</p>
+      <p>Any version you are comfortable reading from. We will be moving through the passages together at the session.</p>
     </div>
     <div class="expect-item">
       <div class="e-icon">
-        <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#e8a844" stroke-width="1.3"/><line x1="10" y1="7" x2="10" y2="10" stroke="#e8a844" stroke-width="1.3" stroke-linecap="round"/><line x1="10" y1="10" x2="13" y2="13" stroke="#e8a844" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#c9922a" stroke-width="1.3"/><line x1="10" y1="7" x2="10" y2="10" stroke="#c9922a" stroke-width="1.3" stroke-linecap="round"/><line x1="10" y1="10" x2="13" y2="13" stroke="#c9922a" stroke-width="1.3" stroke-linecap="round"/></svg>
       </div>
-      <h4>4–6pm on Sunday</h4>
-      <p>Two hours together. Come settled and ready to engage. The first gathering of a new year — begin it well.</p>
+      <h4>Two hours together</h4>
+      <p>We start and end on time. The session flows through story, structure, discussion, and a closing reflection.</p>
     </div>
     <div class="expect-item">
       <div class="e-icon">
-        <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="none" stroke="#e8a844" stroke-width="1.3"/><path d="M4 17 c0-4 12-4 12 0" fill="none" stroke="#e8a844" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 10 A5 2 0 0 0 15 10" fill="none" stroke="#c9922a" stroke-width="1.2" stroke-linecap="round"/><rect x="5" y="10" width="10" height="3" rx="1" fill="none" stroke="#c9922a" stroke-width="1.2"/><line x1="8" y1="13" x2="7" y2="17" stroke="#c9922a" stroke-width="1.2" stroke-linecap="round"/><line x1="12" y1="13" x2="13" y2="17" stroke="#c9922a" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <h4>No pressure</h4>
+      <p>You are not expected to have answers. You are expected to be present. Questions are welcome — even the uncomfortable ones.</p>
+    </div>
+    <div class="expect-item">
+      <div class="e-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="none" stroke="#c9922a" stroke-width="1.3"/><path d="M4 17 c0-4 12-4 12 0" fill="none" stroke="#c9922a" stroke-width="1.3" stroke-linecap="round"/></svg>
       </div>
       <h4>Ages 13 and above</h4>
-      <p>Teenagers, young adults, and parents all welcome. This evening is especially for young people about to walk into 2027.</p>
-    </div>
-    <div class="expect-item">
-      <div class="e-icon">
-        <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="#e8a844" stroke-width="1.3"/><circle cx="10" cy="10" r="2" fill="#e8a844"/></svg>
-      </div>
-      <h4>Bring open eyes</h4>
-      <p>This evening is going to change how you read the first page of the Bible. Come ready to see the first four verses with fresh eyes.</p>
+      <p>Teenagers, young adults, and parents all welcome. Every voice around the table matters.</p>
     </div>
   </div>
 
   <div class="prayer-box">
     <div class="prayer-label">A Prayer Before You Come</div>
-    <p>"Father, you spoke light into empty places at the beginning. Speak your Son into me again as I come to this gathering. Let there be Light. Amen."</p>
+    <p>"Lord, open my eyes to see what is true, open my mind to follow the evidence honestly, and open my heart to respond to whatever I find. Amen."</p>
   </div>
 
   <div class="session-actions">
@@ -389,7 +256,7 @@ footer a{color:var(--gold-dark);text-decoration:none;}
 </div>
 
 <footer>
-  <p>The Table · <a href="../index.html">thetable-hub.github.io/session-01</a> · Encounter. Community. Truth.</p>
+  <p>The Table · <a href="../index.html">thetable.github.io</a> · Encounter. Community. Truth.</p>
 </footer>
 
 </body>
